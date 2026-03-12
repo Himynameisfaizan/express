@@ -1,0 +1,15 @@
+const express = require("express");
+const postController = require("../controllers/post.controller");
+const identifyUser = require("../middlewares/auth.middleware");
+const multer = require("multer");
+const upload = multer({storage: multer.memoryStorage()});
+
+const postRouter = express.Router();
+
+postRouter.post("/", upload.single("image"), identifyUser, postController.createPost);
+postRouter.get("/", identifyUser, postController.fetchedPost);
+postRouter.get("/details/:postId", identifyUser, postController.fetchedById);
+postRouter.post("/like/:postId", identifyUser, postController.likePost);
+postRouter.get("/feed", identifyUser, postController.getFeed);
+
+module.exports = postRouter

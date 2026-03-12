@@ -1,0 +1,65 @@
+.main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.2rem;
+  padding: 30px 20px;
+
+
+  .post-container {
+    background: radial-gradient(rgb(88, 36, 15), #313131a6);
+    width: 300px;
+    height: auto;
+    padding-inline: 0.8rem;
+    padding-block: 0.6rem;
+    border-radius: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex-shrink: 0;
+
+    .profile-image {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+
+      img {
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        object-fit: cover;
+        cursor: pointer;
+      }
+
+      h2 {
+        font-size: 16px;
+        font-weight: 500;
+      }
+    }
+
+    .post-image {
+      margin-top: 0.3rem;
+      img {
+        height: 250px;
+        width: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .icons {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .like-share,
+      .save {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        i {
+          cursor: pointer;
+        }
+      }
+    }
+  }
+}
