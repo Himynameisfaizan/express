@@ -1,7 +1,9 @@
 import "dotenv/config";
 import readline from "readline/promises";
 import { ChatMistralAI } from "@langchain/mistralai";
-import { HumanMessage } from "langchain";
+import { createAgent, HumanMessage, tool } from "langchain";
+import { TavilySearch } from "@langchain/tavily";
+import * as z from "zod"
 
 const rl = readline.createInterface({
   input: process.stdin,
@@ -12,13 +14,23 @@ const model = new ChatMistralAI({
   model: "mistral-small-latest",
 });
 
+const tavilyTool = new TavilySearch({
+  maxResults:3,
+})
+
+const agent = new createAgent({
+  model:model,
+  tools: [tavilyTool]
+})
+
 const message = [];
 while (true) {
-
   const userInput = await rl.question("You: ");
-  message.push(new HumanMessage(userInput))
-  const response = await model.invoke(message);
-  message.push(response)
-  console.log("Ai: ",response.text);
+
+  const response = await agent.invoke({
+    messages: [new HumanMessage(userInput)],
+  });
+
+  console.log("AI:", response.messages.at(-1).content);
 }
 rl.close();

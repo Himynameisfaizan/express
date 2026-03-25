@@ -12,9 +12,13 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@langchain/core": "^1.1.36",
     "@langchain/mistralai": "^1.0.7",
+    "@langchain/tavily": "^1.2.0",
+    "deepagents": "^1.8.5",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
-    "langchain": "^1.2.36"
+    "langchain": "^1.2.36",
+    "zod": "^4.3.6"
   }
 }
