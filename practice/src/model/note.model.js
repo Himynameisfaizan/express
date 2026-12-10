@@ -5,7 +5,6 @@ const noteSchema = mongoose.Schema({
     description:String,
 })
 
-
-const noteModel = mongoose.model("notes",noteSchema)
+const noteModel = mongoose.model("notes", noteSchema)
 
 module.exports = noteModel
