@@ -1,11 +1,12 @@
 const express = require("express")
-const noteModel = require("./model/note.model")
-const authRouter = require("./routes/auth.routes")
+const authRouter = require("./routes/auth.route");
+const noteModel = require("./models/note.model")
+
 
 const app = express()
 app.use(express.json())
 
-app.use("/api/auth", authRouter);
+app.use("/api/auth", authRouter)
 
 app.post("/notes", async (req, res)=>{
     const { title, description } = req.body
@@ -15,7 +16,7 @@ app.post("/notes", async (req, res)=>{
     })
 
     res.status(201).json({
-        message: "note created successfully",
+        message: "Note created successfully",
         note
     })
 })
